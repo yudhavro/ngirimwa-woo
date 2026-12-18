@@ -34,7 +34,7 @@ function apivro_woonotify_api_base_url() {
 /**
  * Low-level request. Returns array: ok, http, code, message, data, retry_after.
  */
-function apivro_woonotify_request($method, $path, $body = null, $headers = array(), $api_key = null) {
+function apivro_woonotify_request($method, $path, $body = null, $headers = array(), $api_key = null, $timeout = 20) {
     $api_key = trim((string) ($api_key === null ? get_option('apivro_woonotify_api_key', '') : $api_key));
     $result = function ($ok, $http, $code, $message, $data = array(), $retry_after = 0) {
         return compact('ok', 'http', 'code', 'message', 'data', 'retry_after');
@@ -45,7 +45,7 @@ function apivro_woonotify_request($method, $path, $body = null, $headers = array
 
     $args = array(
         'method'  => $method,
-        'timeout' => 20,
+        'timeout' => $timeout,
         'headers' => array_merge(array('x-api-key' => $api_key, 'Accept' => 'application/json'), $headers),
     );
     if ($body !== null) {
@@ -70,6 +70,21 @@ function apivro_woonotify_request($method, $path, $body = null, $headers = array
     $message = isset($json['message']) ? (string) $json['message'] : '';
     $data = isset($json['data']) && is_array($json['data']) ? $json['data'] : array();
     return $result($ok, $http, $code, $message, $data, $retry_after);
+}
+
+/**
+ * True when retrying cannot fix the failure: sending is paused or the request itself is invalid.
+ *
+ * @param array|null $last Failed result (see apivro_woonotify_last_error()).
+ */
+function apivro_woonotify_is_permanent_error($last) {
+    if (!is_array($last)) {
+        return false;
+    }
+    if (in_array($last['code'], apivro_woonotify_pause_codes(), true) || in_array($last['code'], array('paused', 'validation_error', 'invalid_order'), true)) {
+        return true;
+    }
+    return $last['http'] >= 400 && $last['http'] < 500 && !in_array($last['code'], array('rate_limited', 'auth_blocked', 'idempotency_in_progress'), true);
 }
 
 /** Last failed send result of this request (for retry decisions). */
@@ -109,6 +124,9 @@ function apivro_woonotify_describe_error($result) {
         'device_required'       => __('This API Key has no device. Create the key from a device in the NgirimWA dashboard.', 'apivro-woonotify'),
         'quota_exceeded'        => __('Monthly message quota is used up.', 'apivro-woonotify'),
         'network_error'         => __('Could not reach NgirimWA.', 'apivro-woonotify'),
+        'not_on_whatsapp'       => __('The number is not registered on WhatsApp.', 'apivro-woonotify'),
+        'expired'               => __('The WhatsApp device was offline. The message is sent again when it is back.', 'apivro-woonotify'),
+        'device_not_connected'  => __('The WhatsApp device was offline. The message is sent again when it is back.', 'apivro-woonotify'),
     );
     return isset($known[$result['code']]) ? $known[$result['code']] : ($result['message'] !== '' ? $result['message'] : $result['code']);
 }
@@ -120,11 +138,13 @@ function apivro_woonotify_describe_error($result) {
  * @param string $message_text    Message text to send.
  * @param string $idempotency_key Same key = accepted only once (safe retries).
  * @param string $ref_id          Your reference, e.g. WC-1234.
+ * @param array  $extra           Optional API fields: media (data URI or public URL), media_type, file_name, expires_in.
+ *                                With media, $message_text becomes the caption and may be empty.
  * @return bool|array Normalized API response on success, false on failure (see apivro_woonotify_last_error()).
  */
-function apivro_send_message($receiver_number, $message_text, $idempotency_key = '', $ref_id = '') {
+function apivro_send_message($receiver_number, $message_text, $idempotency_key = '', $ref_id = '', $extra = array()) {
     $receiver_number = sanitize_text_field($receiver_number);
-    if (empty($receiver_number) || empty($message_text)) {
+    if (empty($receiver_number) || (empty($message_text) && empty($extra['media']))) {
         apivro_woonotify_last_error(array('ok' => false, 'http' => 0, 'code' => 'validation_error', 'message' => 'Empty recipient or message', 'data' => array(), 'retry_after' => 0));
         return false;
     }
@@ -135,13 +155,14 @@ function apivro_send_message($receiver_number, $message_text, $idempotency_key =
         return false;
     }
 
-    $body = array('to' => $receiver_number, 'message' => $message_text);
+    $body = array_merge($extra, array('to' => $receiver_number, 'message' => $message_text));
     if ($ref_id !== '') {
         $body['ref_id'] = substr($ref_id, 0, 100);
     }
     $headers = $idempotency_key !== '' ? array('Idempotency-Key' => substr($idempotency_key, 0, 64)) : array();
 
-    $result = apivro_woonotify_request('POST', '/messages/send', $body, $headers);
+    // A file of a few MB can take longer than a text message on slow shared hosting.
+    $result = apivro_woonotify_request('POST', '/messages/send', $body, $headers, null, empty($extra['media']) ? 20 : 60);
     if ($result['ok']) {
         $data = $result['data'];
         $data['success'] = true;

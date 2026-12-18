@@ -2,6 +2,19 @@
 
 Semua perubahan penting pada proyek ini akan didokumentasikan dalam file ini.
 
+## [1.3.0] - Belum dirilis
+
+### Ditambahkan
+- **Tiket FooEvents ke WhatsApp.** Tab **Tiket FooEvents** muncul bila plugin FooEvents aktif. Semua pengaturannya mati secara bawaan, jadi update ini tidak mengubah perilaku toko yang sudah berjalan.
+  - PDF setiap tiket dikirim ke nomor pesertanya saat pesanan Selesai (atau Diproses). Tiket tanpa nomor yang valid dikirim ke pembeli. Bila PDF tidak ada, gambar QR yang dikirim.
+  - Pengingat sebelum event (bawaan: H-1 pukul 09.00 di zona waktu event), dikirim satu per satu dengan jeda 15–30 detik. Event Bookings belum mendapat pengingat.
+  - Tiket batal, direfund, dan tiket event yang sudah selesai tidak dikirim. Pengingat juga melewati peserta yang sudah check-in.
+  - Kotak **Tiket WhatsApp** di halaman pesanan: status per tiket, alasan gagal, dan tombol kirim manual.
+  - Bila perangkat WhatsApp offline, tiket menunggu dan dikirim setelah perangkat terhubung lagi.
+
+### Diperbaiki
+- Template pesan **On Hold** tidak pernah terkirim karena nama kuncinya berbeda saat disimpan dan dibaca. Toko yang sudah mengisi template ini akan mulai mengirimnya.
+
 ## [1.2.0] - 2026-10-15
 
 ### Diperbaiki

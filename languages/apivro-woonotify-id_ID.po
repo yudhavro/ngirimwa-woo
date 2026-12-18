@@ -1,27 +1,135 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: NgirimWA Woo 1.2.0\n"
-"Report-Msgid-Bugs-To: https://github.com/yudhavro\n"
-"Language: id_ID\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: id_ID\n"
+"Language-Team: \n"
+"Last-Translator: \n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-18T14:36:30+00:00\n"
+"POT-Creation-Date: 2026-12-18T14:36:30+00:00\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"Project-Id-Version: NgirimWA Woo 1.3.0\n"
+"Report-Msgid-Bugs-To: https://github.com/yudhavro\n"
 "X-Domain: apivro-woonotify\n"
+
+#. Plugin Name of the plugin
+#: apivro-woonotify.php:5
+#: admin/class-apivro-settings.php:18
+msgid "NgirimWA Woo"
+msgstr "NgirimWA Woo"
+
+#. Plugin URI of the plugin
+#: apivro-woonotify.php:7
+msgid "https://github.com/yudhavro/ngirimwa-woo"
+msgstr ""
+
+#. Description of the plugin
+#: apivro-woonotify.php:9
+msgid "Send notifications for orders and order changes from WooCommerce to both admin and customers via WhatsApp using NgirimWA."
+msgstr "Kirim notifikasi pesanan dan perubahan status WooCommerce ke admin dan pelanggan lewat WhatsApp dengan NgirimWA."
+
+#. Author of the plugin
+#: apivro-woonotify.php:13
+msgid "Yudhavro"
+msgstr ""
+
+#. Author URI of the plugin
+#: apivro-woonotify.php:15
+msgid "https://yudhavro.com"
+msgstr ""
+
+#: admin/class-apivro-fooevents-admin.php:45
+msgid "Settings saved."
+msgstr "Pengaturan disimpan."
+
+#: admin/class-apivro-fooevents-admin.php:54
+msgid "WhatsApp Tickets (NgirimWA)"
+msgstr "Tiket WhatsApp (NgirimWA)"
+
+#: admin/class-apivro-fooevents-admin.php:71
+msgid "Attendee"
+msgstr "Peserta"
+
+#: admin/class-apivro-fooevents-admin.php:72
+msgid "WhatsApp number"
+msgstr "Nomor WhatsApp"
+
+#: admin/class-apivro-fooevents-admin.php:73
+msgid "Ticket"
+msgstr "Tiket"
+
+#: admin/class-apivro-fooevents-admin.php:74
+#: admin/partials/fooevents/view-fooevents.php:67
+msgid "Reminder"
+msgstr "Pengingat"
+
+#: admin/class-apivro-fooevents-admin.php:94
+msgid "Send again"
+msgstr "Kirim Ulang"
+
+#: admin/class-apivro-fooevents-admin.php:94
+msgid "Send"
+msgstr "Kirim"
+
+#: admin/class-apivro-fooevents-admin.php:104
+msgid "Send all tickets"
+msgstr "Kirim Semua Tiket"
+
+#: admin/class-apivro-fooevents-admin.php:106
+msgid "To correct a number, edit the attendee phone number on the FooEvents ticket, then send again."
+msgstr "Nomor salah? Ubah nomor telepon peserta di tiket FooEvents, lalu kirim ulang."
+
+#: admin/class-apivro-fooevents-admin.php:116
+msgid "Queued"
+msgstr "Dalam antrean"
+
+#: admin/class-apivro-fooevents-admin.php:117
+msgid "Waiting"
+msgstr "Menunggu"
+
+#: admin/class-apivro-fooevents-admin.php:118
+msgid "Accepted by NgirimWA"
+msgstr "Diterima NgirimWA"
+
+#: admin/class-apivro-fooevents-admin.php:119
+msgid "Sent"
+msgstr "Terkirim"
+
+#: admin/class-apivro-fooevents-admin.php:120
+#: admin/partials/message/view-message.php:20
+msgid "Failed"
+msgstr "Gagal"
+
+#: admin/class-apivro-fooevents-admin.php:121
+msgid "Skipped"
+msgstr "Dilewati"
+
+#: admin/class-apivro-fooevents-admin.php:146
+msgid "You are not allowed to do this."
+msgstr "Anda tidak punya izin untuk tindakan ini."
+
+#. translators: %d: number of tickets
+#: admin/class-apivro-fooevents-admin.php:170
+#, php-format
+msgid "%d ticket(s) queued for WhatsApp. Reload this page in a minute to see the result."
+msgstr "%d tiket masuk antrean WhatsApp. Muat ulang halaman ini sebentar lagi untuk melihat hasilnya."
+
+#: admin/class-apivro-fooevents-admin.php:170
+msgid "No ticket can be sent for this order."
+msgstr "Tidak ada tiket yang bisa dikirim untuk pesanan ini."
 
 #: admin/class-apivro-message.php:108
 msgid "Messages saved successfully."
 msgstr "Pesan berhasil disimpan."
 
-#: admin/class-apivro-settings.php:17 admin/class-apivro-settings.php:30
+#: admin/class-apivro-settings.php:17
+#: admin/class-apivro-settings.php:30
 msgid "NgirimWA Woo Settings"
 msgstr "Pengaturan NgirimWA Woo"
 
-#: admin/class-apivro-settings.php:18
-msgid "NgirimWA Woo"
-msgstr "NgirimWA Woo"
-
-#: admin/class-apivro-settings.php:33 apivro-woonotify.php:123
+#: admin/class-apivro-settings.php:33
+#: apivro-woonotify.php:146
 msgid "Settings"
 msgstr "Pengaturan"
 
@@ -33,16 +141,21 @@ msgstr "Pengujian"
 msgid "Message Templates"
 msgstr "Template Pesan"
 
-#: admin/class-apivro-settings.php:85
+#: admin/class-apivro-settings.php:37
+msgid "FooEvents Tickets"
+msgstr "Tiket FooEvents"
+
+#: admin/class-apivro-settings.php:90
 msgid "API Key validated successfully!"
 msgstr "API Key berhasil divalidasi!"
 
-#: admin/class-apivro-settings.php:88
+#. translators: %s: device status
+#: admin/class-apivro-settings.php:93
 #, php-format
 msgid "API Key is valid, but the device status is \"%s\". Reconnect it in the NgirimWA dashboard."
 msgstr "API Key valid, tetapi status perangkat \"%s\". Hubungkan ulang di dashboard NgirimWA."
 
-#: admin/class-apivro-settings.php:93
+#: admin/class-apivro-settings.php:98
 msgid "Settings saved. Please enter your API Key."
 msgstr "Pengaturan disimpan. Silakan masukkan API Key Anda."
 
@@ -68,7 +181,8 @@ msgstr "Pesan terkirim ke %d penerima, namun gagal untuk %d penerima."
 msgid "Failed to send message. Please check your API key and phone number/Group ID."
 msgstr "Gagal mengirim pesan. Silakan periksa API key dan nomor telepon/ID Grup Anda."
 
-#: admin/class-apivro-testing.php:60 admin/partials/settings/view-setting.php:37
+#: admin/class-apivro-testing.php:60
+#: admin/partials/settings/view-setting.php:37
 msgid "628123456789,123456789289524319@g.us"
 msgstr "628123456789,123456789289524319@g.us"
 
@@ -79,6 +193,100 @@ msgstr "Masukkan nomor WhatsApp atau ID Grup, dipisahkan dengan koma (tanpa spas
 #: admin/class-apivro-testing.php:67
 msgid "Type your test message here..."
 msgstr "Ketik pesan uji Anda di sini..."
+
+#: admin/partials/fooevents/view-fooevents.php:20
+msgid "FooEvents PDF Tickets is not active, so the QR code image of the ticket is sent instead of a PDF."
+msgstr "FooEvents PDF Tickets tidak aktif, jadi yang dikirim adalah gambar QR tiket, bukan PDF."
+
+#: admin/partials/fooevents/view-fooevents.php:27
+msgid "Tickets"
+msgstr "Tiket"
+
+#: admin/partials/fooevents/view-fooevents.php:30
+msgid "Send tickets automatically"
+msgstr "Kirim tiket otomatis"
+
+#: admin/partials/fooevents/view-fooevents.php:34
+msgid "Send each FooEvents ticket to WhatsApp as a PDF"
+msgstr "Kirim setiap tiket FooEvents ke WhatsApp dalam bentuk PDF"
+
+#: admin/partials/fooevents/view-fooevents.php:36
+msgid "Every ticket counts as one message. Tickets can always be sent by hand from the order page, also for older orders."
+msgstr "Setiap tiket dihitung satu pesan. Tiket juga bisa dikirim manual dari halaman pesanan, termasuk untuk pesanan lama."
+
+#: admin/partials/fooevents/view-fooevents.php:40
+msgid "Send when the order is"
+msgstr "Kirim saat pesanan"
+
+#: admin/partials/fooevents/view-fooevents.php:43
+#: admin/partials/message/view-message.php:17
+msgid "Completed"
+msgstr "Selesai"
+
+#: admin/partials/fooevents/view-fooevents.php:44
+msgid "Processing or Completed"
+msgstr "Diproses atau Selesai"
+
+#: admin/partials/fooevents/view-fooevents.php:49
+msgid "Send to"
+msgstr "Kirim ke"
+
+#: admin/partials/fooevents/view-fooevents.php:52
+msgid "Each attendee"
+msgstr "Setiap peserta"
+
+#: admin/partials/fooevents/view-fooevents.php:53
+msgid "The buyer"
+msgstr "Pembeli"
+
+#: admin/partials/fooevents/view-fooevents.php:55
+msgid "Attendees need a phone number: turn on the attendee telephone field in the event settings. Tickets without a valid number go to the buyer."
+msgstr "Peserta perlu nomor telepon: nyalakan isian telepon peserta di pengaturan event. Tiket tanpa nomor yang valid dikirim ke pembeli."
+
+#: admin/partials/fooevents/view-fooevents.php:59
+msgid "Ticket message"
+msgstr "Pesan tiket"
+
+#: admin/partials/fooevents/view-fooevents.php:62
+msgid "Shown below the ticket file. Lines whose variables are empty are left out."
+msgstr "Tampil di bawah file tiket. Baris yang variabelnya kosong tidak ikut dikirim."
+
+#: admin/partials/fooevents/view-fooevents.php:70
+msgid "Send a reminder"
+msgstr "Kirim pengingat"
+
+#: admin/partials/fooevents/view-fooevents.php:74
+msgid "Send the ticket again before the event"
+msgstr "Kirim ulang tiket menjelang event"
+
+#: admin/partials/fooevents/view-fooevents.php:76
+msgid "Goes to every valid ticket, including tickets sold before this was turned on. Events with Bookings dates are not supported yet."
+msgstr "Dikirim ke semua tiket yang berlaku, termasuk yang terjual sebelum fitur ini dinyalakan. Event dengan tanggal Bookings belum didukung."
+
+#: admin/partials/fooevents/view-fooevents.php:80
+msgid "Reminder time"
+msgstr "Waktu pengingat"
+
+#: admin/partials/fooevents/view-fooevents.php:83
+msgid "day(s) before the event, at"
+msgstr "hari sebelum event, pukul"
+
+#: admin/partials/fooevents/view-fooevents.php:84
+msgid "Reminder hour"
+msgstr "Jam pengingat"
+
+#: admin/partials/fooevents/view-fooevents.php:85
+msgid "In the time zone of the event. Reminders are sent one by one, 15–30 seconds apart, to protect your WhatsApp number."
+msgstr "Mengikuti zona waktu event. Pengingat dikirim satu per satu dengan jeda 15–30 detik untuk menjaga keamanan nomor WhatsApp Anda."
+
+#: admin/partials/fooevents/view-fooevents.php:89
+msgid "Reminder message"
+msgstr "Pesan pengingat"
+
+#: admin/partials/fooevents/view-fooevents.php:98
+#: admin/partials/message/view-helper.php:54
+msgid "Save Changes"
+msgstr "Simpan Perubahan"
 
 #: admin/partials/message/view-helper.php:23
 msgid "Customer Message"
@@ -96,75 +304,73 @@ msgstr "Pesan Admin"
 msgid "Message template that will be sent to admin when this order status is triggered."
 msgstr "Template pesan yang akan dikirim ke admin saat status pesanan ini dipicu."
 
-#: admin/partials/message/view-helper.php:54
-msgid "Save Changes"
-msgstr "Simpan Perubahan"
-
-#: admin/partials/message/view-helper.php:73
+#: admin/partials/message/view-helper.php:74
+#: includes/class-apivro-fooevents.php:98
 msgid "Customer name"
 msgstr "Nama pelanggan"
 
-#: admin/partials/message/view-helper.php:74
+#: admin/partials/message/view-helper.php:75
 msgid "Customer phone number"
 msgstr "Nomor telepon pelanggan"
 
-#: admin/partials/message/view-helper.php:75
+#: admin/partials/message/view-helper.php:76
 msgid "Customer email"
 msgstr "Email pelanggan"
 
-#: admin/partials/message/view-helper.php:76
+#: admin/partials/message/view-helper.php:77
 msgid "Customer address"
 msgstr "Alamat pelanggan"
 
-#: admin/partials/message/view-helper.php:77
+#: admin/partials/message/view-helper.php:78
 msgid "Order ID"
 msgstr "ID pesanan"
 
-#: admin/partials/message/view-helper.php:78
+#: admin/partials/message/view-helper.php:79
+#: includes/class-apivro-fooevents.php:99
 msgid "Order number"
 msgstr "Nomor pesanan"
 
-#: admin/partials/message/view-helper.php:79
+#: admin/partials/message/view-helper.php:80
 msgid "Order date"
 msgstr "Tanggal pesanan"
 
-#: admin/partials/message/view-helper.php:80
+#: admin/partials/message/view-helper.php:81
 msgid "Order status"
 msgstr "Status pesanan"
 
-#: admin/partials/message/view-helper.php:81
+#: admin/partials/message/view-helper.php:82
 msgid "Order items list"
 msgstr "Daftar item pesanan"
 
-#: admin/partials/message/view-helper.php:82
+#: admin/partials/message/view-helper.php:83
 msgid "Shipping total"
 msgstr "Total ongkir"
 
-#: admin/partials/message/view-helper.php:83
+#: admin/partials/message/view-helper.php:84
 msgid "Order total"
 msgstr "Total pesanan"
 
-#: admin/partials/message/view-helper.php:84
+#: admin/partials/message/view-helper.php:85
 msgid "Invoice link"
 msgstr "Tautan invoice"
 
-#: admin/partials/message/view-helper.php:85
+#: admin/partials/message/view-helper.php:86
 msgid "Payment method"
 msgstr "Metode pembayaran"
 
-#: admin/partials/message/view-helper.php:89
+#: admin/partials/message/view-helper.php:90
 msgid "Available Variables"
 msgstr "Variabel Tersedia"
 
-#: admin/partials/message/view-helper.php:91
+#: admin/partials/message/view-helper.php:92
 msgid "Click on any variable to copy it to your clipboard, then paste it into the message fields above."
 msgstr "Klik salah satu variabel untuk menyalinnya ke clipboard, lalu tempelkan ke kolom pesan di atas."
 
-#: admin/partials/message/view-helper.php:96
+#: admin/partials/message/view-helper.php:97
 msgid "Variable"
 msgstr "Variabel"
 
-#: admin/partials/message/view-helper.php:97
+#: admin/partials/message/view-helper.php:98
 msgid "Description"
 msgstr "Deskripsi"
 
@@ -184,10 +390,6 @@ msgstr "Ditahan"
 msgid "Processing"
 msgstr "Diproses"
 
-#: admin/partials/message/view-message.php:17
-msgid "Completed"
-msgstr "Selesai"
-
 #: admin/partials/message/view-message.php:18
 msgid "Cancelled"
 msgstr "Dibatalkan"
@@ -195,10 +397,6 @@ msgstr "Dibatalkan"
 #: admin/partials/message/view-message.php:19
 msgid "Refunded"
 msgstr "Direfund"
-
-#: admin/partials/message/view-message.php:20
-msgid "Failed"
-msgstr "Gagal"
 
 #: admin/partials/message/view-message.php:61
 msgid "Template not found."
@@ -232,67 +430,190 @@ msgstr "Pesan"
 msgid "Send Test"
 msgstr "Kirim Uji"
 
-#: apivro-woonotify.php:71
+#: apivro-woonotify.php:86
 msgid "NgirimWA Woo requires WooCommerce to be installed and active."
 msgstr "NgirimWA Woo membutuhkan WooCommerce yang terpasang dan aktif."
 
-#: apivro-woonotify.php:105
+#: apivro-woonotify.php:120
 msgid "NgirimWA Woo is paused:"
 msgstr "NgirimWA Woo dijeda:"
 
-#: apivro-woonotify.php:108
+#: apivro-woonotify.php:123
 msgid "Open settings"
 msgstr "Buka pengaturan"
 
-#: apivro-woonotify.php:139
+#: apivro-woonotify.php:162
 msgid "Copied!"
 msgstr "Disalin!"
 
-#: apivro-woonotify.php:140
+#: apivro-woonotify.php:163
 msgid "Error!"
 msgstr "Kesalahan!"
 
-#: includes/class-apivro-api.php:43 includes/class-apivro-api.php:103
+#: apivro-woonotify.php:189
+msgid "Action Scheduler is not available. WooCommerce normally loads Action Scheduler automatically. Please ensure WooCommerce is active and no plugin conflicts prevent it. Scheduled notifications may be affected."
+msgstr "Action Scheduler tidak tersedia. WooCommerce biasanya memuatnya otomatis. Pastikan WooCommerce aktif dan tidak ada konflik plugin. Notifikasi terjadwal bisa terganggu."
+
+#: includes/class-apivro-api.php:43
+#: includes/class-apivro-api.php:118
 msgid "API Key is not set."
 msgstr "API Key belum diisi."
 
-#: includes/class-apivro-api.php:104
+#: includes/class-apivro-api.php:119
 msgid "API Key is invalid or was deleted. Create a new key in the NgirimWA dashboard."
 msgstr "API Key tidak valid atau sudah dihapus. Buat key baru di dashboard NgirimWA."
 
-#: includes/class-apivro-api.php:105
+#: includes/class-apivro-api.php:120
 msgid "API Key is inactive. Activate it in the NgirimWA dashboard."
 msgstr "API Key nonaktif. Aktifkan di dashboard NgirimWA."
 
-#: includes/class-apivro-api.php:106
+#: includes/class-apivro-api.php:121
 msgid "Your NgirimWA subscription is not active."
 msgstr "Langganan NgirimWA Anda tidak aktif."
 
-#: includes/class-apivro-api.php:107
+#: includes/class-apivro-api.php:122
 msgid "Your NgirimWA account is suspended. Contact support."
 msgstr "Akun NgirimWA Anda ditangguhkan. Hubungi support."
 
-#: includes/class-apivro-api.php:108
+#: includes/class-apivro-api.php:123
 msgid "The WhatsApp device is logged out. Scan the QR code again in the NgirimWA dashboard."
 msgstr "Perangkat WhatsApp sudah keluar. Scan ulang QR di dashboard NgirimWA."
 
-#: includes/class-apivro-api.php:109
+#: includes/class-apivro-api.php:124
 msgid "This API Key has no device. Create the key from a device in the NgirimWA dashboard."
 msgstr "API Key ini tidak terhubung ke perangkat. Buat key dari perangkat di dashboard NgirimWA."
 
-#: includes/class-apivro-api.php:110
+#: includes/class-apivro-api.php:125
 msgid "Monthly message quota is used up."
 msgstr "Kuota pesan bulan ini habis."
 
-#: includes/class-apivro-api.php:111
+#: includes/class-apivro-api.php:126
 msgid "Could not reach NgirimWA."
 msgstr "Tidak bisa menghubungi NgirimWA."
 
-#: includes/class-apivro-wc.php:368
+#: includes/class-apivro-api.php:127
+msgid "The number is not registered on WhatsApp."
+msgstr "Nomor tidak terdaftar di WhatsApp."
+
+#: includes/class-apivro-api.php:128
+#: includes/class-apivro-api.php:129
+msgid "The WhatsApp device was offline. The message is sent again when it is back."
+msgstr "Perangkat WhatsApp sedang offline. Pesan dikirim lagi setelah perangkat terhubung."
+
+#: includes/class-apivro-fooevents.php:69
+msgid ""
+"Hi {attendee_name}, a reminder that *{event_name}* is coming up.\n"
+"\n"
+"Date: {event_date}\n"
+"Time: {event_time}\n"
+"Venue: {event_location}\n"
+"Ticket: {ticket_number}\n"
+"\n"
+"Your ticket is attached. Please show the QR code at the entrance."
+msgstr ""
+"Halo {attendee_name}, kami ingatkan bahwa *{event_name}* sebentar lagi dimulai.\n"
+"\n"
+"Tanggal: {event_date}\n"
+"Jam: {event_time}\n"
+"Tempat: {event_location}\n"
+"No. tiket: {ticket_number}\n"
+"\n"
+"Tiket Anda terlampir. Tunjukkan kode QR saat masuk."
+
+#: includes/class-apivro-fooevents.php:71
+msgid ""
+"Hi {attendee_name}, here is your ticket for *{event_name}*.\n"
+"\n"
+"Date: {event_date}\n"
+"Time: {event_time}\n"
+"Venue: {event_location}\n"
+"Ticket: {ticket_number}\n"
+"Order: {order_number}\n"
+"\n"
+"Please show the QR code at the entrance."
+msgstr ""
+"Halo {attendee_name}, berikut tiket Anda untuk *{event_name}*.\n"
+"\n"
+"Tanggal: {event_date}\n"
+"Jam: {event_time}\n"
+"Tempat: {event_location}\n"
+"No. tiket: {ticket_number}\n"
+"Pesanan: {order_number}\n"
+"\n"
+"Tunjukkan kode QR saat masuk."
+
+#: includes/class-apivro-fooevents.php:91
+msgid "Attendee name"
+msgstr "Nama peserta"
+
+#: includes/class-apivro-fooevents.php:92
+msgid "Event name"
+msgstr "Nama event"
+
+#: includes/class-apivro-fooevents.php:93
+msgid "Event date"
+msgstr "Tanggal event"
+
+#: includes/class-apivro-fooevents.php:94
+msgid "Event time"
+msgstr "Jam event"
+
+#: includes/class-apivro-fooevents.php:95
+msgid "Event location"
+msgstr "Lokasi event"
+
+#: includes/class-apivro-fooevents.php:96
+msgid "Ticket number"
+msgstr "Nomor tiket"
+
+#: includes/class-apivro-fooevents.php:97
+msgid "Ticket type (product variation)"
+msgstr "Jenis tiket (variasi produk)"
+
+#: includes/class-apivro-fooevents.php:452
+msgid "The order was not found."
+msgstr "Pesanan tidak ditemukan."
+
+#: includes/class-apivro-fooevents.php:453
+msgid "The ticket is canceled."
+msgstr "Tiket dibatalkan."
+
+#: includes/class-apivro-fooevents.php:454
+msgid "The order is not paid or not completed yet."
+msgstr "Pesanan belum dibayar atau belum selesai."
+
+#: includes/class-apivro-fooevents.php:455
+msgid "The ticket is refunded."
+msgstr "Tiket sudah direfund."
+
+#: includes/class-apivro-fooevents.php:456
+msgid "The attendee is already checked in."
+msgstr "Peserta sudah check-in."
+
+#: includes/class-apivro-fooevents.php:457
+msgid "The event is over."
+msgstr "Event sudah selesai."
+
+#: includes/class-apivro-fooevents.php:458
+msgid "No valid WhatsApp number on the ticket or the order."
+msgstr "Tidak ada nomor WhatsApp yang valid di tiket maupun pesanan."
+
+#: includes/class-apivro-fooevents.php:459
+msgid "The ticket PDF is not ready yet."
+msgstr "PDF tiket belum siap."
+
+#: includes/class-apivro-fooevents.php:460
+msgid "FooEvents has no PDF or QR image for this ticket. Open the ticket in FooEvents to create it, then send again."
+msgstr "FooEvents belum punya PDF atau gambar QR untuk tiket ini. Buka tiketnya di FooEvents agar dibuat, lalu kirim ulang."
+
+#: includes/class-apivro-fooevents.php:461
+msgid "The ticket PDF is larger than 10 MB. Use a smaller header image in FooEvents."
+msgstr "PDF tiket lebih dari 10 MB. Pakai gambar header yang lebih kecil di FooEvents."
+
+#: includes/class-apivro-wc.php:367
 msgid "No message templates configured for this notification type."
 msgstr "Tidak ada template pesan yang dikonfigurasi untuk jenis notifikasi ini."
 
-#: includes/class-apivro-wc.php:434
+#: includes/class-apivro-wc.php:433
 msgid "Guest"
 msgstr "Tamu"
-

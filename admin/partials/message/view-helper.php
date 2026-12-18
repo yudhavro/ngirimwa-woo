@@ -65,11 +65,12 @@ function apivro_woonotify_render_message_form($customer_field_name, $admin_field
 /**
  * Render available variables list
  *
+ * @param array|null $variables Variable => description. Default: the order variables.
  * @return void
  */
 if (!function_exists('apivro_woonotify_render_variables_list')) {
-function apivro_woonotify_render_variables_list() {
-    $variables = array(
+function apivro_woonotify_render_variables_list($variables = null) {
+    $variables = $variables !== null ? $variables : array(
         '{customer_name}' => __('Customer name', 'apivro-woonotify'),
         '{customer_phone}' => __('Customer phone number', 'apivro-woonotify'),
         '{customer_email}' => __('Customer email', 'apivro-woonotify'),

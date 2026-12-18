@@ -3,14 +3,14 @@
  * Plugin Name: NgirimWA Woo
  * Plugin URI: https://github.com/yudhavro/ngirimwa-woo
  * Description: Send notifications for orders and order changes from WooCommerce to both admin and customers via WhatsApp using NgirimWA.
- * Version: 1.2.0
+ * Version: 1.3.0
  * Author: Yudhavro
  * Author URI: https://yudhavro.com
  * Text Domain: apivro-woonotify
  * Domain Path: /languages
  * Requires at least: 6.0
  * Requires PHP: 7.4
- * WC tested up to: 10.3
+ * WC tested up to: 11.4
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
@@ -19,7 +19,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('APIVRO_WOONOTIFY_VERSION', '1.2.0');
+define('APIVRO_WOONOTIFY_VERSION', '1.3.0');
 define('APIVRO_WOONOTIFY_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('APIVRO_WOONOTIFY_PLUGIN_URL', plugin_dir_url(__FILE__));
 
@@ -58,10 +58,25 @@ function apivro_woonotify_check_woocommerce() {
     // Action Scheduler is ready only from `action_scheduler_init` (fired on init).
     add_action('action_scheduler_init', 'apivro_woonotify_maybe_upgrade');
 
+    // All plugins are loaded by then, whatever their order.
+    add_action('init', 'apivro_woonotify_load_fooevents', 20);
+
     if (is_admin()) {
         require_once APIVRO_WOONOTIFY_PLUGIN_DIR . 'admin/class-apivro-settings.php';
         require_once APIVRO_WOONOTIFY_PLUGIN_DIR . 'admin/class-apivro-testing.php';
         require_once APIVRO_WOONOTIFY_PLUGIN_DIR . 'admin/class-apivro-message.php';
+    }
+}
+
+/** FooEvents tickets: only when FooEvents is active. Without it the plugin behaves as before. */
+function apivro_woonotify_load_fooevents() {
+    if (!class_exists('FooEvents')) {
+        return;
+    }
+    require_once APIVRO_WOONOTIFY_PLUGIN_DIR . 'includes/class-apivro-fooevents.php';
+    APIvro_FooEvents::instance();
+    if (is_admin()) {
+        require_once APIVRO_WOONOTIFY_PLUGIN_DIR . 'admin/class-apivro-fooevents-admin.php';
     }
 }
 
@@ -114,6 +129,14 @@ register_activation_hook(__FILE__, 'apivro_woonotify_activation');
 function apivro_woonotify_activation() {
     if (!get_option('apivro_woonotify_settings')) {
         update_option('apivro_woonotify_settings', array());
+    }
+}
+
+register_deactivation_hook(__FILE__, 'apivro_woonotify_deactivation');
+
+function apivro_woonotify_deactivation() {
+    if (function_exists('as_unschedule_all_actions')) {
+        as_unschedule_all_actions('', array(), 'apivro_fooevents_tickets');
     }
 }
 

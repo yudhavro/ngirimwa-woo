@@ -269,10 +269,7 @@ class APIvro_WC_Notifications {
         $this->log_notification($order_id, $notification_type, 'error', $error_message);
 
         // Retrying cannot fix these: sending is paused (see apivro_send_message) or the request is invalid.
-        $permanent = in_array($code, apivro_woonotify_pause_codes(), true)
-            || in_array($code, array('paused', 'validation_error', 'invalid_order'), true)
-            || (is_array($last) && $last['http'] >= 400 && $last['http'] < 500 && !in_array($code, array('rate_limited', 'auth_blocked', 'idempotency_in_progress'), true));
-        if ($permanent || $attempt >= $this->max_retry_attempts) {
+        if (apivro_woonotify_is_permanent_error($last) || $attempt >= $this->max_retry_attempts) {
             error_log(sprintf('NgirimWA Woo: No more retries for %s notification (order #%d).', $notification_type, $order_id));
             return;
         }

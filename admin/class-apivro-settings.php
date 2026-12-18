@@ -33,6 +33,9 @@ function apivro_woonotify_settings_page_content() {
             <a href="?page=apivro-woonotify-settings&tab=setting" class="nav-tab <?php echo $active_tab === 'setting' ? 'nav-tab-active' : ''; ?>"><?php echo esc_html__('Settings', 'apivro-woonotify'); ?></a>
             <a href="?page=apivro-woonotify-settings&tab=testing" class="nav-tab <?php echo $active_tab === 'testing' ? 'nav-tab-active' : ''; ?>"><?php echo esc_html__('Testing', 'apivro-woonotify'); ?></a>
             <a href="?page=apivro-woonotify-settings&tab=message" class="nav-tab <?php echo $active_tab === 'message' ? 'nav-tab-active' : ''; ?>"><?php echo esc_html__('Message Templates', 'apivro-woonotify'); ?></a>
+            <?php if (class_exists('APIvro_FooEvents')) : ?>
+                <a href="?page=apivro-woonotify-settings&tab=fooevents" class="nav-tab <?php echo $active_tab === 'fooevents' ? 'nav-tab-active' : ''; ?>"><?php echo esc_html__('FooEvents Tickets', 'apivro-woonotify'); ?></a>
+            <?php endif; ?>
         </nav>
       
         <?php 
@@ -42,6 +45,8 @@ function apivro_woonotify_settings_page_content() {
             include dirname(__FILE__) . '/partials/testing/view-testing.php';
         } elseif ($active_tab === 'message') {
             include dirname(__FILE__) . '/partials/message/view-message.php';
+        } elseif ($active_tab === 'fooevents' && class_exists('APIvro_FooEvents')) {
+            include dirname(__FILE__) . '/partials/fooevents/view-fooevents.php';
         }
         ?>
     </div>
