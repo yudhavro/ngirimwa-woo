@@ -225,8 +225,10 @@ class APIvro_WC_Notifications {
                 return;
             }
             
-            $admin_key = $new_status . '_order_admin';
-            $customer_key = $new_status . '_order_customer';
+            // Templates for "on-hold" are stored as "onhold_*" (see APIvro_Message_Manager).
+            $template_status = $new_status === 'on-hold' ? 'onhold' : $new_status;
+            $admin_key = $template_status . '_order_admin';
+            $customer_key = $template_status . '_order_customer';
             
             $result = $this->send_notification($order_id, $admin_key, $customer_key);
             
