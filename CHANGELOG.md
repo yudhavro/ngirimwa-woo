@@ -2,7 +2,7 @@
 
 Semua perubahan penting pada proyek ini akan didokumentasikan dalam file ini.
 
-## [1.3.0] - Belum dirilis
+## [1.3.0] - 2026-12-18
 
 ### Ditambahkan
 - **Tiket FooEvents ke WhatsApp.** Tab **Tiket FooEvents** muncul bila plugin FooEvents aktif. Semua pengaturannya mati secara bawaan, jadi update ini tidak mengubah perilaku toko yang sudah berjalan.
